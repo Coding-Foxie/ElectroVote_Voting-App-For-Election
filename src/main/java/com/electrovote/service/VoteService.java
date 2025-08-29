@@ -14,13 +14,13 @@ public class VoteService {
 	private final Map<Integer, Candidate> candidates = new ConcurrentHashMap<>();
 	private final AtomicInteger candidateIdGen = new AtomicInteger(1);
 
-	// vote records (syncronized list)
+	// vote records (synchronized list)
 	private final List<VoteRecord> voteRecords = Collections.synchronizedList(new ArrayList<>());
 	private final AtomicInteger voteRecordIdGen = new AtomicInteger(1);
 
-	// teack voters to prevent double voting
+	// track voters to prevent double voting
 	
-	// userId set for authenicated users
+	// userId set for authenticated users
 	private final Set<Integer> usersWhoVoted = ConcurrentHashMap.newKeySet();
 	// anno tokens for cookie-based voters
 	private final Set<String> annoTokensWhoVoted = ConcurrentHashMap.newKeySet();
@@ -64,7 +64,7 @@ public class VoteService {
 		return candidates.get(candidateId);
 	}
 
-	/* Return screenshot list of all candiadtes sorted by id. */
+	/* Return screenshot list of all candidates sorted by id. */
 	public List<Candidate> getAllCandidates() {
 		return candidates.values().stream().sorted(Comparator.comparingInt(Candidate::getId))
 				.collect(Collectors.toList());
@@ -83,9 +83,9 @@ public class VoteService {
 	 *         missing)
 	 */
 
-	public boolean recordVote(Integer userId, String annoToken, int candiadateId, String ipAddress) {
+	public boolean recordVote(Integer userId, String annoToken, int candidateId, String ipAddress) {
 		// basic check
-		Candidate c = candidates.get(candiadateId);
+		Candidate c = candidates.get(candidateId);
 		if (c == null)
 			return false;
 
@@ -109,7 +109,7 @@ public class VoteService {
 		}
 
 		// store vote record
-		VoteRecord vr = new VoteRecord(voteRecordIdGen.getAndIncrement(), userId, annoToken, candiadateId,
+		VoteRecord vr = new VoteRecord(voteRecordIdGen.getAndIncrement(), userId, annoToken, candidateId,
 				LocalDateTime.now(), ipAddress);
 		voteRecords.add(vr);
 		return true;
