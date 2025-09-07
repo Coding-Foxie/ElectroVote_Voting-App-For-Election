@@ -122,6 +122,11 @@ public class VoteService {
 		return false;
 	}
 	
+	public boolean hasVoted(String voterUsername) {
+		System.out.println(voterUsername);
+		return true;
+	}
+	
 	/** Get results: candidateId -> votes (snapshot) */
 	public Map<Integer,Integer> getResult() {
 		Map<Integer,Integer> map = new HashMap<>();
