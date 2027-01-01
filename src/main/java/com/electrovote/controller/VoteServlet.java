@@ -9,7 +9,6 @@ import jakarta.servlet.http.*;
 import java.io.IOException;
 import java.util.UUID;
 
-
 /**
  * Vote page servlet: shows candidates to voter.
  */

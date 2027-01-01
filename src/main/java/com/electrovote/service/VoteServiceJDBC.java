@@ -1,5 +1,6 @@
 package com.electrovote.service;
 
+import com.electrovote.dao.DBConnection;
 import com.electrovote.model.Candidate;
 
 import java.sql.*;
