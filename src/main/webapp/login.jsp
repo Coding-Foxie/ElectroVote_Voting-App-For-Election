@@ -38,5 +38,7 @@
 
         <p style="margin-top:1rem;"><a href="${pageContext.request.contextPath}/vote.jsp">Back to Vote</a></p>
     </div>
+    
+    <script src="${pageContext.request.contextPath}/js/login.js"></script>
 </body>
 </html>

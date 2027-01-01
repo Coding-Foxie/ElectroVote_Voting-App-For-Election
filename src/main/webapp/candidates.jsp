@@ -139,8 +139,8 @@ button {
 					<form class="inline"
 						action="${pageContext.request.contextPath}/candidates"
 						method="post">
-						<input type="hidden" name="action" value="remove" /> <input
-							type="hidden" name="id" value="<%=c.getId()%>" />
+						<input type="hidden" name="action" value="remove" /> 
+						<input type="hidden" name="id" value="<%=c.getId()%>" />
 						<button type="submit"
 							onclick="return confirm('Remove candidate &quot;<%=c.getName()%>&quot;?')">Remove</button>
 					</form>

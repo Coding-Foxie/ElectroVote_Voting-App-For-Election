@@ -1,5 +1,6 @@
 package com.electrovote.service;
 
+import com.electrovote.dao.DBConnection;
 import com.electrovote.model.Candidate;
 
 import java.sql.*;
@@ -8,6 +9,7 @@ import java.util.List;
 
 public class CandidateServiceJDBC {
 
+	// Get all candidates from MySQL
     public List<Candidate> getAllCandidates() {
         List<Candidate> list = new ArrayList<>();
         String sql = "SELECT * FROM candidates";
@@ -35,6 +37,7 @@ public class CandidateServiceJDBC {
         return list;
     }
 
+    // Add a candidate
     public boolean addCandidate(Candidate c) {
         String sql = "INSERT INTO candidates(name, party, description, photoPath, votes) VALUES(?,?,?,?,0)";
         try (Connection conn = DBConnection.getConnection();
@@ -52,6 +55,7 @@ public class CandidateServiceJDBC {
         return false;
     }
 
+    // Remove candidate by id
     public boolean removeCandidate(int id) {
         String sql = "DELETE FROM candidates WHERE id=?";
         try (Connection conn = DBConnection.getConnection();
@@ -66,6 +70,7 @@ public class CandidateServiceJDBC {
         return false;
     }
 
+    // Increment vote count for a candidate
     public boolean incrementVote(int candidateId) {
         String sql = "UPDATE candidates SET votes = votes + 1 WHERE id=?";
         try (Connection conn = DBConnection.getConnection();

@@ -9,6 +9,9 @@ import jakarta.servlet.http.*;
 import java.io.IOException;
 import java.util.UUID;
 
+/**
+ * Vote page servlet: shows candidates to voter.
+ */
 @WebServlet("/vote")
 public class VoteServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;
@@ -72,7 +75,7 @@ public class VoteServlet extends HttpServlet {
     private String getAnonTokenFromCookies(Cookie[] cookies) {
         if (cookies == null) return null;
         for (Cookie c : cookies) {
-            if (ANON_COOKIE_NAME.equals(c.getName())) return c.getValue();
+            if (ANON_COOKIE_NAME.equals(c.getName())) return c.getValue().trim();
         }
         return null;
     }
